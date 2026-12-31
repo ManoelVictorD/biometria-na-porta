@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Biometria na Porta - Reconhecimento facial na portaria: o que a LGPD exige de quem instala</title>
+<meta name="description" content="Desktop 100% local de inventário de biometria facial para condomínio, escola, academia e PME: pontos de coleta, finalidade, público, retenção, alternativa e fornecedor entram, sai o mapa de risco com lacunas, alternativa sem biometria e plano de adequação exportável, sem coletar nenhum rosto. Caso fonte: processo sancionador da ANPD divulgado em 03/12/2026.">
+<meta name="theme-color" content="#4a2c6d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="Biometria na Porta">
+<meta property="og:description" content="Desktop 100% local de inventário de biometria facial para condomínio, escola, academia e PME: pontos de coleta, finalidade, público, retenção, alternativa e fornecedor entram, sai o mapa de risco com lacunas, alternativa sem biometria e plano de adequação exportável, sem coletar nenhum rosto. Caso fonte: processo sancionador da ANPD divulgado em 03/12/2026.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Biometria na Porta", "url": "https://manoelvictord.github.io/biometria-na-porta/", "description": "Desktop 100% local de inventário de biometria facial para condomínio, escola, academia e PME: pontos de coleta, finalidade, público, retenção, alternativa e fornecedor entram, sai o mapa de risco com lacunas, alternativa sem biometria e plano de adequação exportável, sem coletar nenhum rosto. Caso fonte: processo sancionador da ANPD divulgado em 03/12/2026.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <p><span class="selo-topo">Biometria na Porta · Desktop · conferido em 31/12/2026</span></p>
+    <h1>Reconhecimento facial na portaria: o que a LGPD exige de quem instala<span>Biometria é dado sensível e ninguém sabe base legal, prazo de retenção, quem acessa o template nem qual alternativa existe para quem recusa.</span></h1>
+    <p class="topo-sub">A ANPD abriu processo sancionador contra o governo do Paraná pelo reconhecimento facial de presença de cerca de 1 milhão de alunos, divulgado em 03/12/2026, após suspender a biometria de forma preventiva em 06/08/2026; a LGPD classifica biometria como dado sensível (Revista do Administrador, 15/12/2026).</p>
+    <nav class="topo-nav" aria-label="Navegação principal">
+      <a href="#conferir">Conferir meu caso</a>
+      <a href="#extra">Explorar</a>
+      <a href="#salvos">Conferências salvas</a>
+      <a href="#fontes">Fontes e datas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteúdo" class="coluna">
+  <section id="conferir" class="secao" aria-labelledby="título-conferir">
+    <h2 id="título-conferir">Conte o caso</h2>
+    <p>Tudo roda neste aparelho: sem cadastro, sem enviar dado para servidor e nunca pede senha, CPF ou cartao. Ferramenta educativa, sem vínculo com órgão público ou empresa citada.</p>
+    <form id="formulario">
+      <div class="grade-campos">
+        <div class="campo">
+          <label for="campo-local">Onde a biometria é usada?</label>
+          <select id="campo-local" name="local" required>
+            <option value="">Escolha uma opção</option>
+            <option value="condominio">Condomínio</option>
+            <option value="escola">Escola</option>
+            <option value="academia">Academia</option>
+            <option value="empresa">Empresa ou PME</option>
+            <option value="clube">Clube ou associação</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-público">Quem passa pela câmera?</label>
+          <select id="campo-público" name="público" required>
+            <option value="">Escolha uma opção</option>
+            <option value="adultos">Só adultos</option>
+            <option value="crianças">Crianças ou adolescentes</option>
+            <option value="misto">Adultos e crianças</option>
+            <option value="visitantes">Visitantes e prestadores também</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-pontos">Quantos pontos de coleta existem?</label>
+          <input id="campo-pontos" name="pontos" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+        <div class="campo">
+          <label for="campo-finalidade">A finalidade está escrita e é específica?</label>
+          <select id="campo-finalidade" name="finalidade" required>
+            <option value="">Escolha uma opção</option>
+            <option value="escrita">Escrita, específica e comunicada</option>
+            <option value="generica">Genérica, tipo segurança</option>
+            <option value="nenhuma">Não está escrita</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-baseLegal">Qual base legal foi registrada?</label>
+          <select id="campo-baseLegal" name="baseLegal" required>
+            <option value="">Escolha uma opção</option>
+            <option value="consentimento">Consentimento específico e destacado</option>
+            <option value="outra">Outra hipótese do art. 11 registrada</option>
+            <option value="nenhuma">Nenhuma registrada</option>
+            <option value="nao-sei">Não sei</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-retencao">Por quanto tempo o template fica guardado?</label>
+          <select id="campo-retencao" name="retencao" required>
+            <option value="">Escolha uma opção</option>
+            <option value="prazo">Prazo definido com eliminação</option>
+            <option value="contrato">Enquanto durar o contrato, sem eliminação definida</option>
+            <option value="indefinido">Indefinido</option>
+            <option value="nao-sei">Não sei</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-alternativa">Quem recusa tem alternativa sem biometria?</label>
+          <select id="campo-alternativa" name="alternativa" required>
+            <option value="">Escolha uma opção</option>
+            <option value="sim">Sim, equivalente e sem constrangimento</option>
+            <option value="precaria">Existe, mas é pior ou constrangedora</option>
+            <option value="nao">Não existe</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-fornecedor">O contrato com o fornecedor regula o dado?</label>
+          <select id="campo-fornecedor" name="fornecedor" required>
+            <option value="">Escolha uma opção</option>
+            <option value="regula">Regula acesso, suboperadores, eliminação e incidente</option>
+            <option value="parcial">Regula parte disso</option>
+            <option value="nada">Não regula nada disso</option>
+            <option value="nao-sei">Não sei</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-encarregado">Há encarregado e canal do titular?</label>
+          <select id="campo-encarregado" name="encarregado" required>
+            <option value="">Escolha uma opção</option>
+            <option value="sim">Sim, nomeado e divulgado</option>
+            <option value="parcial">Existe, mas não é divulgado</option>
+            <option value="nao">Não há</option>
+          </select>
+        </div>
+      </div>
+      <div class="ações">
+        <button class="botao botao-primario" type="submit">Ver o resultado</button>
+        <button class="botao" type="button" id="botao-exemplo">Preencher com exemplo</button>
+      </div>
+    </form>
+    <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+    <div id="resultado" aria-live="polite"><p class="vazio">Nenhuma conferência ainda. Conte o caso acima ou toque no exemplo para ver o veredito com fonte e data.</p></div>
+  </section>
+
+  <section id="extra" class="secao" aria-labelledby="título-extra">
+    <h2 id="título-extra">Explorar</h2>
+    <div id="extra-conteúdo"></div>
+  </section>
+
+  <section id="salvos" class="secao" aria-labelledby="título-salvos">
+    <h2 id="título-salvos">Conferências salvas neste aparelho</h2>
+    <div id="lista-salvos"><p class="vazio">Nada salvo ainda. Faça uma conferência e salve aqui para comparar depois, só neste aparelho.</p></div>
+    <div class="ações">
+      <button class="botao" type="button" id="botao-exportar">Exportar salvos em JSON</button>
+      <label class="botao" for="arquivo-importar">Importar JSON</label>
+      <input id="arquivo-importar" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <section id="fontes" class="secao" aria-labelledby="título-fontes">
+    <h2 id="título-fontes">Fontes, datas e validade</h2>
+    <p>Regras conferidas em 31/12/2026 e válidas até 31/03/2027. Depois dessa data, o teste de frescor reprova até as fontes serem reconferidas. Número que a fonte não pública aparece como não publicado, nunca como zero inventado.</p>
+    <ul>
+        <li><strong>sensível:</strong> Lei 13.709/2018 (LGPD), art. 5º, II e art. 11: dado biométrico é dado pessoal sensível é o tratamento exige hipótese específica, com consentimento específico e destacado ou outra hipótese legal registrada (conferido em 2026-12-15).</li>
+        <li><strong>anpd:</strong> ANPD abriu processo sancionador pelo reconhecimento facial de cerca de 1 milhão de alunos no Paraná, divulgado em 03/12/2026, após suspensão preventiva em 06/08/2026 (Revista do Administrador, 15/12/2026) (conferido em 2026-12-03).</li>
+        <li><strong>criança:</strong> Lei 13.709/2018 (LGPD), art. 14: tratamento de dado de criança e adolescente exige melhor interesse e, para criança, consentimento específico de pai, mãe ou responsável legal (conferido em 2026-12-15).</li>
+        <li><strong>sancao:</strong> Lei 13.709/2018 (LGPD), art. 52: sanções incluem multa de até 2% do faturamento no Brasil, limitada a 50 milhões de reais por infração, além de suspensão e eliminação dos dados (conferido em 2026-12-15).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Biometria na Porta é um projeto aberto de Manoel Victor Duarte. Código, testes e metodologia em https://github.com/ManoelVictorD/biometria-na-porta. Ferramenta educativa: a decisão final e sempre de quem responde pelo caso, com a fonte oficial conferida.</p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
