@@ -1,7 +1,7 @@
 {
   "description": "Desktop 100% local de inventário de biometria facial para condomínio, escola, academia e PME: pontos de coleta, finalidade, público, retenção, alternativa e fornecedor entram, sai o mapa de risco com lacunas, alternativa sem biometria e plano de adequação exportável, sem coletar nenhum rosto. Caso fonte: processo sancionador da ANPD divulgado em 03/12/2026.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
