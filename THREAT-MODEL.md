@@ -34,3 +34,21 @@ Aplicação web estática (PWA) servida no GitHub Pages, sem backend, sem conta,
 ## Canario
 
 - **Canary token (A49) plantado em 31/12/2026:** https://yrobwkfh36cl99jyobe7cqc5r.canarytokens.com/ - tripwire de detecção. Não acesse: o acesso dispara alerta ao mantenedor, por desenho.
+
+## Catálogo de ameaças aplicado (A57 a A64)
+
+Matriz conferida em 31/12/2026 contra a superfície real deste
+produto: inventário local de biometria facial em PWA estática e
+casca Electron em `desktop/`, sem backend, sem conta e sem coleta
+de rosto, template ou senha.
+
+| Item | O que significa aqui | Controle existente ou motivo |
+|---|---|---|
+| A57 cobertura por catálogo | Ameaças do catálogo autoritativo cruzadas com LGPD e ANPD, porque o dado inventariado é sensível e o caso fonte é processo sancionador | Regras com fonte e data em `src/lib/dados.js`, validade até 31/03/2027 e frescor que reprova vencido em `tests/frescor.test.js` |
+| A58 ASVS por risco | Aplicação estática sem login pede nível básico de verificação, mas a decisão apoiada é de alto impacto para quem passa pela câmera | CSP restritiva e frame-buster em `index.html` e `public/frame-buster.js`, DOM só com createElement e textContent em `src/ui.js`, teste de dado hostil em `tests/ui-estados.test.js` |
+| A59 LLM, agente e MCP | Não há modelo, agente nem ferramenta MCP neste produto: o formulário é entrada determinística de quem responde pelo local | Não aplicável por superfície inexistente: nenhum prompt é montado, nenhuma saída de modelo é exibida e `src/lib/regras.js` é regra pura testada |
+| A60 KEV e inventário | Dependência vulnerável conhecida explorada não pode ficar no lockfile da PWA nem da casca desktop | `package-lock.json` versionado, Dependabot em `.github/dependabot.yml`, auditoria de dependências e secret scan nos workflows de `.github/workflows/` |
+| A61 SLSA e proveniência | Release pública precisa de origem verificável para quem instala a casca desktop | Workflow `.github/workflows/release.yml` gera SBOM SPDX e atestação de proveniência por tag, com verificação em `scripts/verificar-atestacao.sh` |
+| A62 superfícies | Desktop e PWA existem e têm trilha própria; nuvem, Kubernetes, IoT e mobile nativo não existem aqui | Electron com contextIsolation, sandbox e permissão negada por padrão em `desktop/main.cjs`, preload fechado em `desktop/preload.cjs`; demais superfícies não aplicáveis por inexistentes |
+| A63 humano | Síndico, escola ou academia podem ser pressionados pelo fornecedor da câmera a aceitar coleta sem alternativa, e voz ou vídeo não autenticam ninguém | O roteiro em `src/lib/regras.js` exige alternativa equivalente, encarregado nomeado e canal do titular; nenhuma decisão sensível é tomada dentro da ferramenta |
+| A64 detecção e resposta exercitada | Incidente aqui é vazamento de template no fornecedor ou regra vencida exibida como atual | Plano em `docs/INCIDENT-RESPONSE.md`, exportação e importação JSON locais em `src/lib/store.js` como restauração exercitável, uptime e frescor agendados nos workflows |

@@ -116,6 +116,22 @@ export function montarSalvos(doc, casos, callbacks = {}) {
   return raiz;
 }
 
+export function montarCarregando(doc, mensagem = 'Conferindo o inventário da portaria, ponto a ponto...') {
+  const caixa = el(doc, 'div', 'carregando');
+  caixa.setAttribute('role', 'status');
+  caixa.setAttribute('aria-busy', 'true');
+  caixa.setAttribute('aria-label', mensagem);
+  const esqueleto = el(doc, 'div', 'carregando-esqueleto');
+  esqueleto.setAttribute('aria-hidden', 'true');
+  esqueleto.append(
+    el(doc, 'span', 'carregando-barra carregando-barra-larga'),
+    el(doc, 'span', 'carregando-barra'),
+    el(doc, 'span', 'carregando-barra carregando-barra-curta'),
+  );
+  caixa.append(esqueleto, el(doc, 'p', 'carregando-texto', mensagem));
+  return caixa;
+}
+
 export function montarErros(doc, erros) {
   const caixa = el(doc, 'div', 'erros');
   caixa.setAttribute('role', 'alert');
@@ -123,5 +139,7 @@ export function montarErros(doc, erros) {
   const lista = el(doc, 'ul', null);
   for (const erro of erros) lista.append(el(doc, 'li', null, erro));
   caixa.append(lista);
+  caixa.append(el(doc, 'p', 'erros-recuperacao',
+    'Corrija os campos apontados acima e toque em Ver o resultado de novo. Nada foi salvo, nenhum rosto foi coletado e nenhuma câmera foi ligada.'));
   return caixa;
 }

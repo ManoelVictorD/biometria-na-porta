@@ -3,8 +3,21 @@
 // navegação externa e não coleta rosto nenhum. O inventário vive
 // só no aparelho de quem responde pelo local.
 
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, session, shell } = require('electron');
 const path = require('node:path');
+
+// Permissão negada por padrão: o inventário não usa câmera, microfone,
+// geolocalização, notificação nem mídia. Nenhuma página, nem a nossa,
+// recebe permissão do sistema, e a consulta de permissão também nega,
+// para nenhum estado "concedido" aparecer para o conteúdo.
+function negarPermissoes() {
+  session.defaultSession.setPermissionRequestHandler((webContents, permission, callback) => {
+    void webContents;
+    void permission;
+    callback(false);
+  });
+  session.defaultSession.setPermissionCheckHandler(() => false);
+}
 
 function criarJanela() {
   const janela = new BrowserWindow({
@@ -29,6 +42,7 @@ function criarJanela() {
 }
 
 app.whenReady().then(() => {
+  negarPermissoes();
   criarJanela();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) criarJanela();
